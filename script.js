@@ -1,16 +1,11 @@
 'use strict';
 
-/*DATA PERSISTENCE*/
 const STORAGE_KEY = 'ipt_demo_v1';
 
 let currentUser = null;
 
 function loadFromStorage() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) { window.db = JSON.parse(raw); return; }
-  } catch (_) { /* corrupt — seed */ }
-
+  
   window.db = {
     accounts: [
       {
@@ -79,8 +74,7 @@ function onPageEnter(route) {
 }
 
 /*AUTHENTICATION*/
-
-// D. Auth state
+// Auth state
 function setAuthState(isAuth, user = null) {
   currentUser = user;
   const body = document.body;
@@ -104,7 +98,7 @@ function setAuthState(isAuth, user = null) {
   }
 }
 
-// A. Register
+// Register
 function handleRegister(e) {
   e.preventDefault();
   const form = document.getElementById('register-form');
@@ -139,7 +133,7 @@ function handleRegister(e) {
   navigateTo('#/verify-email');
 }
 
-// B. Verify email (simulated)
+// Verify email (simulated)
 function renderVerifyEmail() {
   const email = localStorage.getItem('unverified_email') || '';
   const el = document.getElementById('verify-email-display');
@@ -160,7 +154,7 @@ function handleSimulateVerify() {
   navigateTo('#/login');
 }
 
-// C. Login
+// Login
 function handleLogin(e) {
   e.preventDefault();
   const err = document.getElementById('login-error');
@@ -180,7 +174,7 @@ function handleLogin(e) {
   navigateTo('#/profile');
 }
 
-// E. Logout
+// Logout
 function handleLogout(e) {
   e.preventDefault();
   localStorage.removeItem('auth_token');
@@ -210,8 +204,7 @@ function renderProfile() {
 }
 
 /*ADMIN CRUD*/
-
-/* ── ACCOUNTS ── */
+/*ACCOUNTS*/
 function renderAccountsList() {
   const tbody = document.getElementById('accounts-tbody');
   const empty = document.getElementById('accounts-empty');
@@ -335,7 +328,7 @@ function hideAccountForm() {
   document.getElementById('account-form-panel').classList.add('d-none');
 }
 
-/* ── DEPARTMENTS ── */
+/*DEPARTMENTS*/
 function renderDepartmentsTable() {
   const tbody = document.getElementById('departments-tbody');
   const empty = document.getElementById('departments-empty');
@@ -358,7 +351,7 @@ function renderDepartmentsTable() {
   });
 }
 
-/* ── EMPLOYEES ── */
+/*EMPLOYEES*/
 function renderEmployeesTable() {
   const tbody = document.getElementById('employees-tbody');
   const empty = document.getElementById('employees-empty');
@@ -469,9 +462,7 @@ function populateDeptDropdown(selectId) {
   });
 }
 
-/* ─────────────────────────────────────────────────────────
-   PHASE 7 — USER REQUESTS
-───────────────────────────────────────────────────────── */
+/*USER REQUESTS*/
 function renderRequestsTable() {
   const tbody = document.getElementById('requests-tbody');
   const empty = document.getElementById('requests-empty');
@@ -561,7 +552,7 @@ function handleSubmitRequest() {
   renderRequestsTable();
 }
 
-/*PHASE 8 — TOASTS*/
+/*TOASTS*/
 function showToast(message, type = 'info') {
   const container = document.getElementById('toast-container');
   const id = `toast-${Date.now()}`;
